@@ -1,0 +1,28 @@
+package com.example.demo.controller;
+
+import com.example.demo.exception.StudentNotFoundException;
+import com.example.demo.model.Student;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.Arrays;
+import java.util.List;
+
+@RestController
+public class StudentController {
+
+    List<Student> students = Arrays.asList(
+            new Student(1, "Ravi", "CSE"),
+            new Student(2, "Anu", "ECE"),
+            new Student(3, "Rahul", "IT")
+    );
+
+    @GetMapping("/student/{id}")
+    public Student getStudent(@PathVariable int id) {
+
+        return students.stream()
+                .filter(s -> s.getId() == id)
+                .findFirst()
+                .orElseThrow(() ->
+                        new StudentNotFoundException("Student with ID " + id + " not found"));
+    }
+}
